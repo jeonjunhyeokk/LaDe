@@ -1,0 +1,41 @@
+{
+  "source": "docs/전준혁_LADE_수정본(Reference_재실험반영).docx",
+  "destination": "docs/전준혁_LADE_수정본(Reference_표그림수정).docx",
+  "source_unchanged": true,
+  "source_sha256": "6d07290b3b84e1b0d1d3a8fdad75f9a01ff69ea13252bdc24a53ab5a2a3140f9",
+  "output_sha256": "d88a7d1e2e859aa96668e5b4bc652a311d973f7e8427a14da54392720d3dc552",
+  "table_keep_next_removed": 260,
+  "tables": 8,
+  "figures": 4,
+  "table_values_and_other_formatting_unchanged": true,
+  "removed_media": [
+    "word/media/image6.svg",
+    "word/media/image5.png"
+  ],
+  "updated_paragraphs": [
+    {
+      "before": "평가의 주 지표는 MAE와 WAPE이다. MAE는 건수 단위의 평균 절대오차이며, WAPE는 전체 절대오차 합을 전체 실제 건수 합으로 나눈 값에 100을 곱하였다. 개별 시계열·구간에 0이 포함되는 수요에서는 오차 지표의 분모와 집계 방식에 주의해야 한다 [13,28]. 본 연구는 모든 평가 행을 합친 MAE와 WAPE를 사용하며, 같은 표본에서 두 지표의 모델 순위는 동일하다. 두 지표는 독립적인 성능 검증이 아니라 절대오차와 전체 수요량 대비 오차를 각각 전달한다. Fig. 3은 MAE의 절대값을, Fig. 4는 none 대비 WAPE 차이를 퍼센트포인트(p.p.)로 표시한다. RMSE, R², Bias는 보조 결과로 보관하되 본문의 비교 결론은 MAE를 기준으로 한다.",
+      "after": "평가의 주 지표는 MAE와 WAPE이다. MAE는 건수 단위의 평균 절대오차이며, WAPE는 전체 절대오차 합을 전체 실제 건수 합으로 나눈 값에 100을 곱하였다. 개별 시계열·구간에 0이 포함되는 수요에서는 오차 지표의 분모와 집계 방식에 주의해야 한다 [13,28]. 본 연구는 모든 평가 행을 합친 MAE와 WAPE를 사용하며, 같은 표본에서 두 지표의 모델 순위는 동일하다. 두 지표는 독립적인 성능 검증이 아니라 절대오차와 전체 수요량 대비 오차를 각각 전달한다. Table 3은 MAE의 절대값을, Fig. 3은 none 대비 WAPE 차이를 퍼센트포인트(p.p.)로 표시한다. RMSE, R², Bias는 보조 결과로 보관하되 본문의 비교 결론은 MAE를 기준으로 한다."
+    },
+    {
+      "before": "Table 3과 Fig. 3은 네 가지 표현의 MAE를 보여준다. Binary−raw MAE가 음수이면 binary가 raw보다 우수하다. 작은 차이의 방향만으로 실질적인 개선을 단정하지 않으며, none 대비 결과도 함께 확인하였다. 집하의 일 단위에서 binary의 평균 MAE는 HGB 28.082, XGBoost 28.120으로 raw의 28.279, 29.558보다 각각 0.197, 1.438 낮았다. 두 모델 평균 개선은 0.817이다. 그러나 HGB에서는 none의 MAE 27.893보다 오차가 컸고 XGBoost에서는 none의 28.488보다 낮았다. 따라서 raw 대비 이점이 두 모델에서 확인되더라도 날씨 추가의 이점까지 일관되게 확인된 것은 아니다.",
+      "after": "Table 3은 네 가지 표현의 MAE를 보여준다. Binary−raw MAE가 음수이면 binary가 raw보다 우수하다. 작은 차이의 방향만으로 실질적인 개선을 단정하지 않으며, none 대비 결과도 함께 확인하였다. 집하의 일 단위에서 binary의 평균 MAE는 HGB 28.082, XGBoost 28.120으로 raw의 28.279, 29.558보다 각각 0.197, 1.438 낮았다. 두 모델 평균 개선은 0.817이다. 그러나 HGB에서는 none의 MAE 27.893보다 오차가 컸고 XGBoost에서는 none의 28.488보다 낮았다. 따라서 raw 대비 이점이 두 모델에서 확인되더라도 날씨 추가의 이점까지 일관되게 확인된 것은 아니다."
+    },
+    {
+      "before": "Fig. 4는 각 표현의 WAPE가 날씨 미사용 기준선에서 얼마나 달라졌는지 보여준다. 음수는 오차 감소를 뜻한다. 집하의 일 단위에서 binary의 변화는 HGB +0.068 p.p., XGBoost −0.133 p.p.로 모델별 방향이 다르다. 배송의 일 단위에서는 binary가 HGB와 XGBoost 모두 none보다 높은 WAPE를 기록하였다. Raw에 비해 좋아지는 경우에도 날씨 미사용보다 유리하지 않을 수 있음을 보여준다.",
+      "after": "Fig. 3은 각 표현의 WAPE가 날씨 미사용 기준선에서 얼마나 달라졌는지 보여준다. 음수는 오차 감소를 뜻한다. 집하의 일 단위에서 binary의 변화는 HGB +0.068 p.p., XGBoost −0.133 p.p.로 모델별 방향이 다르다. 배송의 일 단위에서는 binary가 HGB와 XGBoost 모두 none보다 높은 WAPE를 기록하였다. Raw에 비해 좋아지는 경우에도 날씨 미사용보다 유리하지 않을 수 있음을 보여준다."
+    },
+    {
+      "before": "Fig. 4. WAPE differences from the no-weather baseline by target, aggregation interval, and model (percentage points).",
+      "after": "Fig. 3. WAPE differences from the no-weather baseline by target, aggregation interval, and model (percentage points)."
+    },
+    {
+      "before": "Fig. 5는 raw plus binary 조건의 TabNet 내재적 특성 중요도를 그룹별로 합산한 뒤 15개 seed에 걸쳐 평균한 결과이다. Binary weather의 평균 중요도는 0.0187로 raw numeric weather의 0.0109보다 높았으나, 지역 식별 정보 0.4924와 수요 이력 0.4379보다 작았다. 이는 해당 모델에서 날씨 표현이 활용되는 정도를 보여주는 보조 지표이며, binary의 독립적인 추가 정보나 성능 향상을 증명하지는 않는다. 성능의 seed 변동과 중요도의 seed 변동도 구분하여 해석한다.",
+      "after": "Fig. 4는 raw plus binary 조건의 TabNet 내재적 특성 중요도를 그룹별로 합산한 뒤 15개 seed에 걸쳐 평균한 결과이다. Binary weather의 평균 중요도는 0.0187로 raw numeric weather의 0.0109보다 높았으나, 지역 식별 정보 0.4924와 수요 이력 0.4379보다 작았다. 이는 해당 모델에서 날씨 표현이 활용되는 정도를 보여주는 보조 지표이며, binary의 독립적인 추가 정보나 성능 향상을 증명하지는 않는다. 성능의 seed 변동과 중요도의 seed 변동도 구분하여 해석한다."
+    },
+    {
+      "before": "Fig. 5. TabNet group-level feature importance for daily pickup demand under raw plus binary; mean ± SD across 15 seeds.",
+      "after": "Fig. 4. TabNet group-level feature importance for daily pickup demand under raw plus binary; mean ± SD across 15 seeds."
+    }
+  ]
+}

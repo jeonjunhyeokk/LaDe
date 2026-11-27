@@ -1,0 +1,62 @@
+{
+  "city_order": [
+    "Chongqing",
+    "Hangzhou",
+    "Jilin",
+    "Shanghai",
+    "Yantai"
+  ],
+  "city_to_index": {
+    "Chongqing": 1,
+    "Hangzhou": 2,
+    "Jilin": 3,
+    "Shanghai": 4,
+    "Yantai": 5
+  },
+  "train_rows": 5161,
+  "valid_rows": 1106,
+  "test_rows": 1107,
+  "feature_count": 80,
+  "vector_metrics": {
+    "mae": 28.094540778774928,
+    "rmse": 68.93462368724204
+  },
+  "city_metrics": {
+    "Chongqing": {
+      "city_index": 1,
+      "mae": 58.5267965592168,
+      "rmse": 111.5113208389726,
+      "mean_actual": 198.14634146341464,
+      "mean_pred": 147.20559692382812
+    },
+    "Hangzhou": {
+      "city_index": 2,
+      "mae": 42.19882972897876,
+      "rmse": 79.79473148326952,
+      "mean_actual": 243.17163504968383,
+      "mean_pred": 233.20814514160156
+    },
+    "Jilin": {
+      "city_index": 3,
+      "mae": 1.2260475877492396,
+      "rmse": 2.192732428219496,
+      "mean_actual": 0.26287262872628725,
+      "mean_pred": 1.443185567855835
+    },
+    "Shanghai": {
+      "city_index": 4,
+      "mae": 34.736909645214354,
+      "rmse": 70.04635534657547,
+      "mean_actual": 231.02890695573623,
+      "mean_pred": 216.48988342285156
+    },
+    "Yantai": {
+      "city_index": 5,
+      "mae": 3.784120372715468,
+      "rmse": 6.829194237133233,
+      "mean_actual": 22.58084914182475,
+      "mean_pred": 22.278743743896484
+    }
+  },
+  "interpretation": "Higher predicted delivery means relatively more rider demand at that city and timestamp."
+}

@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" modified="2026-08-28T00:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="experiment-data-processing-overview" name="Experiment data processing overview">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="LaDe 수요예측 실험: 데이터 처리 및 평가 흐름" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=24;fontColor=#263238" vertex="1" parent="1">
+          <mxGeometry x="260" y="25" width="1280" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Pickup / delivery event data와 hourly city-level weather data를 동일한 시간순 예측 protocol에서 비교" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontColor=#546e7a" vertex="1" parent="1">
+          <mxGeometry x="260" y="68" width="1280" height="28" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lane_demand" value="A. LaDe demand time-series construction" style="swimlane;html=1;rounded=1;horizontal=0;startSize=34;fillColor=#f5f9ff;strokeColor=#90caf9;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="35" y="115" width="1730" height="315" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_weather" value="B. Weather feature construction" style="swimlane;html=1;rounded=1;horizontal=0;startSize=34;fillColor=#fffaf0;strokeColor=#e0b45a;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="35" y="450" width="1730" height="275" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_model" value="C. Common modeling table and controlled evaluation" style="swimlane;html=1;rounded=1;horizontal=0;startSize=34;fillColor=#f5fbf5;strokeColor=#8bc48b;fontStyle=1;fontSize=15" vertex="1" parent="1">
+          <mxGeometry x="35" y="745" width="1730" height="465" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pickup_raw" value="Pickup event records&lt;br&gt;pickup_time 기준&lt;br&gt;6,136,147 events&lt;br&gt;2020-05-01 07:32 - 2020-10-31 23:01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f0ff;strokeColor=#5b9bd5;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="90" y="175" width="270" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="delivery_raw" value="Delivery event records&lt;br&gt;delivery_time 기준&lt;br&gt;4,514,661 events&lt;br&gt;2020-01-11 19:20 - 2020-12-31 21:03" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e3f0ff;strokeColor=#5b9bd5;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="90" y="300" width="270" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="event_clean" value="Event normalization&lt;br&gt;order_id 중복 정리&lt;br&gt;event timestamp와 위치 정보 확인" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#5b9bd5;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="440" y="235" width="270" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="demand_aggregate" value="Demand aggregation&lt;br&gt;timestamp를 time bucket으로 floor&lt;br&gt;city-region-time 단위 order_count 합산&lt;br&gt;AOI는 집계 key에서 제외" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9f2dc;strokeColor=#62a56b;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="790" y="235" width="290" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="demand_resolution" value="Demand tables&lt;br&gt;30-minute table 생성&lt;br&gt;60-minute와 1-day는 더 큰 bucket으로 재집계" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e5f7e7;strokeColor=#62a56b;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="1160" y="235" width="270" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="demand_output" value="Pickup / delivery demand series&lt;br&gt;city-region-time index&lt;br&gt;target: pickup demand 또는 delivery demand" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0faf1;strokeColor=#62a56b;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="1510" y="235" width="205" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="weather_raw" value="Hourly city-level weather&lt;br&gt;5 LaDe cities&lt;br&gt;2020-05-01 - 2020-10-31&lt;br&gt;city와 hour 기준" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="90" y="520" width="270" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="weather_features" value="Weather feature construction&lt;br&gt;Raw: temp, precip, humidity, wind, cloudcover&lt;br&gt;Binary: rainy, heavy rain, hot, humid, windy, cloudy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8df;strokeColor=#d6b656;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="440" y="520" width="300" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="weather_threshold" value="Operational thresholds&lt;br&gt;precip &gt; 0: rainy; precip &gt;= 5 mm: heavy rain&lt;br&gt;temp &gt; 30 C; humidity &gt;= 80%;&lt;br&gt;wind &gt;= 20 km/h; cloudcover &gt;= 80%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8df;strokeColor=#d6b656;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="790" y="505" width="300" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="weather_rep" value="Weather representations&lt;br&gt;None: weather 제거&lt;br&gt;Raw numeric: 5개 수치형 변수&lt;br&gt;Binary: 6개 operational indicator&lt;br&gt;Raw + binary: 두 표현 결합" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8df;strokeColor=#d6b656;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="1160" y="505" width="270" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="weather_output" value="Weather feature table&lt;br&gt;hourly city-level observation&lt;br&gt;demand timestamp와 city-hour로 결합" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffaf0;strokeColor=#d6b656;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="1510" y="520" width="205" height="105" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dense_features" value="Feature engineering&lt;br&gt;각 city-region에 dense time grid 생성&lt;br&gt;관측되지 않은 bucket의 order_count = 0&lt;br&gt;lag / rolling demand + calendar feature 생성" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2e1;strokeColor=#62a56b;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="100" y="830" width="310" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="common_sample" value="Common modeling sample&lt;br&gt;history와 weather가 모두 관측되는 row만 사용&lt;br&gt;Pickup: 2020-05-08 - 2020-10-31&lt;br&gt;Delivery: 2020-05-01 - 2020-10-31" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2e1;strokeColor=#62a56b;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="500" y="830" width="310" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="time_split" value="Chronological split&lt;br&gt;고유 timestamp 기준&lt;br&gt;Train: 앞 70%&lt;br&gt;Validation: 다음 15%&lt;br&gt;Test: 마지막 15%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2e1;strokeColor=#62a56b;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="900" y="830" width="270" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="experiment_matrix" value="Controlled experiment matrix&lt;br&gt;Targets: pickup / delivery&lt;br&gt;Horizons: 30 min / 60 min / 1 day&lt;br&gt;Models: XGBoost / HGB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9f2dc;strokeColor=#62a56b;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="1260" y="830" width="300" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="tabnet_aux" value="Auxiliary TabNet analysis&lt;br&gt;Pickup 1-day only&lt;br&gt;15 seeds x 4 representations&lt;br&gt;mean performance + group importance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eee4f6;strokeColor=#9673a6;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="100" y="1020" width="310" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="primary_eval" value="Primary evaluation&lt;br&gt;MAE와 WAPE 비교&lt;br&gt;no-weather 대비 representation 효과 확인" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d9f2dc;strokeColor=#62a56b;fontStyle=1;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="500" y="1020" width="310" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="threshold_analysis" value="Threshold sensitivity&lt;br&gt;1-day pickup / delivery&lt;br&gt;5개 threshold x 3 candidates = 243 combinations&lt;br&gt;binary vs raw MAE 비교" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="900" y="1020" width="270" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="importance_analysis" value="Importance analysis&lt;br&gt;1-day group permutation importance&lt;br&gt;history, calendar, categorical ID,&lt;br&gt;raw weather, binary weather 비교" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fce4d6;strokeColor=#c9794d;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="1260" y="1020" width="300" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_pickup_clean" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#5b9bd5;strokeWidth=2" edge="1" parent="1" source="pickup_raw" target="event_clean"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_delivery_clean" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#5b9bd5;strokeWidth=2" edge="1" parent="1" source="delivery_raw" target="event_clean"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_clean_agg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="event_clean" target="demand_aggregate"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_agg_resolution" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="demand_aggregate" target="demand_resolution"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_resolution_output" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="demand_resolution" target="demand_output"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_weather_raw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;strokeWidth=2" edge="1" parent="1" source="weather_raw" target="weather_features"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_weather_features_threshold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;strokeWidth=2" edge="1" parent="1" source="weather_features" target="weather_threshold"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_threshold_rep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;strokeWidth=2" edge="1" parent="1" source="weather_threshold" target="weather_rep"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_rep_output" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;strokeWidth=2" edge="1" parent="1" source="weather_rep" target="weather_output"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_demand_features" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="demand_output" target="dense_features"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_weather_features" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;strokeWidth=2" edge="1" parent="1" source="weather_output" target="common_sample"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_dense_common" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="dense_features" target="common_sample"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_common_split" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="common_sample" target="time_split"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_split_matrix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="time_split" target="experiment_matrix"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_matrix_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#62a56b;strokeWidth=2" edge="1" parent="1" source="experiment_matrix" target="primary_eval"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_matrix_threshold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;strokeWidth=2" edge="1" parent="1" source="experiment_matrix" target="threshold_analysis"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_matrix_importance" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#c9794d;strokeWidth=2" edge="1" parent="1" source="experiment_matrix" target="importance_analysis"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e_matrix_tabnet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;strokeWidth=2" edge="1" parent="1" source="experiment_matrix" target="tabnet_aux"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

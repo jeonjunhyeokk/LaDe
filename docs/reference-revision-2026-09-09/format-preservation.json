@@ -1,0 +1,17 @@
+{
+  "source": "docs/전준혁_LADE_수정중(Reference).docx",
+  "output": "docs/전준혁_LADE_수정본(Reference_재실험반영).docx",
+  "source_sha256": "3c0879249d04f1b57e509c3745666bdd5b7077670f0ba26d9754a0eabaadef92",
+  "output_sha256": "192b0e9c8bdb028cc9707da94c9af4838eb3b0b72cc11e1ff0339ade527857a8",
+  "paragraph_properties_changed": [],
+  "layout_adjustments": {
+    "editing_highlights_removed": 13,
+    "floating_tables_changed_to_inline": 1,
+    "table_rows_kept_with_caption": true
+  },
+  "styles_byte_identical": true,
+  "section_properties_identical": true,
+  "references": 30,
+  "tables": 8,
+  "drawings": 5
+}

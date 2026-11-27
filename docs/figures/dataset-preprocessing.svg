@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200" role="img" aria-labelledby="dataset-preprocessing-title dataset-preprocessing-desc">
+<title id="dataset-preprocessing-title">Dataset structure and preprocessing</title>
+<desc id="dataset-preprocessing-desc">Event aggregation, history and calendar features, and weather representation lead to a common modeling table, temporal splits, and the input matrix and target vector.</desc>
+<defs>
+<marker id="dataset-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#111111" /></marker>
+<marker id="dataset-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#99633c" /></marker>
+<marker id="dataset-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#395c78" /></marker>
+</defs><rect width="1800" height="1200" fill="white" />
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" fill="#222222">
+<rect x="40" y="40" width="520" height="448" fill="#fff2c9" stroke="#c7b77f" stroke-width=".8" />
+<text x="56" y="72" font-size="20" font-weight="700" fill="#111111">Event records and demand series</text>
+<rect x="616" y="40" width="560" height="448" fill="#ffe6cb" stroke="#c7b77f" stroke-width=".8" />
+<text x="632" y="72" font-size="20" font-weight="700" fill="#111111">Demand and calendar features</text>
+<rect x="1232" y="40" width="528" height="448" fill="#fff2c9" stroke="#c7b77f" stroke-width=".8" />
+<text x="1248" y="72" font-size="20" font-weight="700" fill="#111111">Weather representation and aggregation</text>
+<rect x="40" y="528" width="1720" height="652" fill="#fff2c9" stroke="#c7b77f" stroke-width=".8" />
+<text x="56" y="556" font-size="20" font-weight="700" fill="#111111">Model-ready dataset</text>
+<path d="M 180 172 V 196" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 424 172 V 196" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 300 272 V 296" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 300 372 V 396" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 536 436 H 584 Q 592 436 592 428 V 324 Q 592 316 600 316 H 640" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 896 352 V 396" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 1496 172 V 224" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 1496 300 V 396" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 896 472 V 568" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 1496 472 V 504 Q 1496 512 1488 512 H 1128 Q 1120 512 1120 520 V 568" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 896 644 V 668" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 896 744 V 768" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 896 844 V 868" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 896 944 V 968" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 792 1044 V 1056 Q 792 1064 784 1064 H 696 Q 688 1064 688 1072 V 1088" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 1000 1044 V 1056 Q 1000 1064 1008 1064 H 1376 Q 1384 1064 1384 1072 V 1088" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" />
+<path d="M 896 200 V 276" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#dataset-arrow)" stroke-dasharray="5,4" />
+<path d="M 616 808 H 536" fill="none" stroke="#111111" stroke-width="1.2" />
+<g id="dataset-P">
+<rect x="64" y="96" width="232" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="180" y="124" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Pickup events</text>
+<text x="180" y="148" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">pickup_time</text>
+</g>
+<g id="dataset-D">
+<rect x="312" y="96" width="224" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="424" y="124" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Delivery events</text>
+<text x="424" y="148" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">delivery_time</text>
+</g>
+<g id="dataset-A">
+<rect x="64" y="196" width="472" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="300" y="224" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Clean event records</text>
+<text x="300" y="248" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Validate · Deduplicate</text>
+</g>
+<g id="dataset-B">
+<rect x="64" y="296" width="472" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="300" y="324" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Aggregate demand</text>
+<text x="300" y="348" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">30 min → 1 h / 1 day</text>
+</g>
+<g id="dataset-G">
+<rect x="64" y="396" width="472" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="300" y="424" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Regular time grid</text>
+<text x="300" y="448" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Fill missing counts with 0</text>
+</g>
+<g id="dataset-L">
+<rect x="640" y="96" width="512" height="104" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+
+
+<text x="896" y="124" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">History windows</text>
+<text x="896" y="148" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Subdaily: lags + rolling means</text>
+<text x="896" y="172" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Daily: 1-day / 7-day lags</text>
+</g>
+<g id="dataset-H">
+<rect x="640" y="276" width="512" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="896" y="304" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Past-demand features</text>
+<text x="896" y="328" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Lagged counts + rolling means</text>
+</g>
+<g id="dataset-C">
+<rect x="640" y="396" width="512" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="896" y="424" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Calendar features</text>
+<text x="896" y="448" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Time · Weekday · Holidays</text>
+</g>
+<g id="dataset-W">
+<rect x="1256" y="96" width="480" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="1496" y="124" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Hourly city weather</text>
+<text x="1496" y="148" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">5 numeric variables</text>
+</g>
+<g id="dataset-I">
+<rect x="1256" y="224" width="480" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="1496" y="252" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Weather indicators</text>
+<text x="1496" y="276" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">6 hourly binary states</text>
+</g>
+<g id="dataset-WA">
+<rect x="1256" y="396" width="480" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+<text x="1496" y="424" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Temporal aggregation</text>
+<text x="1496" y="448" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Precipitation: sum; other fields: mean</text>
+</g>
+<g id="dataset-J">
+<rect x="616" y="568" width="560" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+<text x="896" y="596" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Join demand and weather</text>
+<text x="896" y="620" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">City + time bucket</text>
+</g>
+<g id="dataset-S">
+<rect x="616" y="668" width="560" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="896" y="696" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Common sample</text>
+<text x="896" y="720" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Complete history + weather</text>
+</g>
+<g id="dataset-F">
+<rect x="616" y="768" width="560" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+<text x="896" y="796" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Modeling table</text>
+<text x="896" y="820" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">One row per region and interval</text>
+</g>
+<g id="dataset-N">
+<rect x="64" y="768" width="472" height="104" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="300" y="796" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Rows: 30 min / 1 h / 1 day</text>
+<text x="300" y="820" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Pickup: 1,096,879 / 548,504 / 22,935</text>
+<text x="300" y="844" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Delivery: 1,377,762 / 688,932 / 28,789</text>
+</g>
+<g id="dataset-V">
+<rect x="616" y="868" width="560" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+<text x="896" y="896" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Select weather inputs</text>
+<text x="896" y="920" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">None / Raw / Binary / Raw + binary</text>
+</g>
+<g id="dataset-T">
+<rect x="616" y="968" width="560" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="896" y="996" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Chronological split</text>
+<text x="896" y="1020" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Train / Val / Test: 70 / 15 / 15%</text>
+</g>
+<g id="dataset-X">
+<rect x="328" y="1088" width="720" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="688" y="1116" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Input matrix X</text>
+<text x="688" y="1140" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">History + calendar + spatial IDs + weather</text>
+</g>
+<g id="dataset-Y">
+<rect x="1104" y="1088" width="560" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="1384" y="1116" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Target vector y</text>
+<text x="1384" y="1140" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Regional demand count</text>
+</g>
+
+
+</g></svg>

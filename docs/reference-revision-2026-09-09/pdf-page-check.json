@@ -1,0 +1,164 @@
+{
+  "pdf": "docs/전준혁_LADE_수정본(Reference_재실험반영).pdf",
+  "pages": 20,
+  "page_details": [
+    {
+      "page": 1,
+      "characters": 1503,
+      "table_captions": [],
+      "figure_captions": []
+    },
+    {
+      "page": 2,
+      "characters": 1533,
+      "table_captions": [],
+      "figure_captions": []
+    },
+    {
+      "page": 3,
+      "characters": 1968,
+      "table_captions": [],
+      "figure_captions": []
+    },
+    {
+      "page": 4,
+      "characters": 1790,
+      "table_captions": [],
+      "figure_captions": [
+        "Fig. 1 은 날씨 표현의 영향을 평가하기 위한 전체 실험 설계를 보여준다. 집하와 배송을 각각 30 분, 1 시간, 1 일 ",
+        "Fig. 1. Experimental framework for comparing weather representations using historical weather data. "
+      ]
+    },
+    {
+      "page": 5,
+      "characters": 1561,
+      "table_captions": [],
+      "figure_captions": [
+        "Fig. 2 는 이벤트 자료를 모델 입력과 목표값으로 구성하는 과정을 보여준다. 달력 및 과거 수요 특성을 생성한 "
+      ]
+    },
+    {
+      "page": 6,
+      "characters": 1733,
+      "table_captions": [
+        "Table 1 은 원자료의 규모와 공간 범위, 과제별 최종 모델링 행 수를 정리한다. 공간 범위의 AOI 수는 원자료의 "
+      ],
+      "figure_captions": [
+        "Fig. 2. Dataset construction and preprocessing pipeline. "
+      ]
+    },
+    {
+      "page": 7,
+      "characters": 1383,
+      "table_captions": [
+        "Table 1. Dataset size and prediction tasks. Modeling rows are listed for 30 min / 1 h / 1 day; AOI counts describe the source ",
+        "Table 2 는 시간별 날씨 상태 지표의 정의를 보여준다. 시간별 강수량이 0 mm 보다 크면 rainy, 5 mm "
+      ],
+      "figure_captions": []
+    },
+    {
+      "page": 8,
+      "characters": 1798,
+      "table_captions": [
+        "Table 2. Threshold rules applied to hourly weather values before temporal aggregation. "
+      ],
+      "figure_captions": []
+    },
+    {
+      "page": 9,
+      "characters": 1699,
+      "table_captions": [
+        "Table 3 과 Fig. 3 은 네 가지 표현의 MAE 를 보여준다. Binary−raw MAE 가 음수이면 binary 가 raw 보다 ",
+        "Table 3. Test MAE averaged over seeds 42, 7, and 2024 for the four weather representations. "
+      ],
+      "figure_captions": []
+    },
+    {
+      "page": 10,
+      "characters": 1598,
+      "table_captions": [],
+      "figure_captions": [
+        "Fig. 3. MAE of the four weather representations across targets and aggregation intervals, averaged over three seeds. ",
+        "Fig. 4 는 각 표현의 WAPE 가 날씨 미사용 기준선에서 얼마나 달라졌는지 보여준다. 음수는 오차 감소를 ",
+        "Fig. 4. WAPE differences from the no-weather baseline by target, aggregation interval, and "
+      ]
+    },
+    {
+      "page": 11,
+      "characters": 1284,
+      "table_captions": [
+        "Table 4. Hourly threshold candidates for the full-factorial sensitivity analysis. ",
+        "Table 5 는 일 단위 임계값 비교 결과를 정리한다. Runs 는 서로 다른 임계값 조합 수이며 학습 횟수나 seed "
+      ],
+      "figure_captions": []
+    },
+    {
+      "page": 12,
+      "characters": 1729,
+      "table_captions": [
+        "Table 5. Daily threshold sensitivity; each combination is evaluated with ",
+        "Table 6 은 각 seed 의 평균 중요도를 다시 세 seed 에 걸쳐 평균한 결과이다. 양수는 해당 그룹을 교란했을 때 "
+      ],
+      "figure_captions": []
+    },
+    {
+      "page": 13,
+      "characters": 1565,
+      "table_captions": [
+        "Table 6. Joint group permutation importance on the test set for daily raw-plus-binary models; mean MAE ",
+        "Table 7 은 TabNet 의 seed 평균 성능을 보여준다. Binary 의 평균 MAE 는 29.770, WAPE 는 10.743%로 "
+      ],
+      "figure_captions": []
+    },
+    {
+      "page": 14,
+      "characters": 1483,
+      "table_captions": [
+        "Table 7. TabNet test performance on daily pickup demand; means and MAE standard ",
+        "Table 8 의 ΔMAE 는 Comparison 열에서 앞에 쓴 표현의 MAE 에서 뒤에 쓴 표현의 MAE 를 뺀 값이다. ",
+        "Table 8. Paired seed-level TabNet comparisons on daily pickup demand; negative rates refer to "
+      ],
+      "figure_captions": [
+        "Fig. 5 는 raw plus binary 조건의 TabNet 내재적 특성 중요도를 그룹별로 합산한 뒤 15 개 seed 에 걸쳐 "
+      ]
+    },
+    {
+      "page": 15,
+      "characters": 1275,
+      "table_captions": [],
+      "figure_captions": [
+        "Fig. 5. TabNet group-level feature importance for daily pickup demand under raw plus binary; mean ± SD across 15 seeds. "
+      ]
+    },
+    {
+      "page": 16,
+      "characters": 1753,
+      "table_captions": [],
+      "figure_captions": []
+    },
+    {
+      "page": 17,
+      "characters": 2297,
+      "table_captions": [],
+      "figure_captions": []
+    },
+    {
+      "page": 18,
+      "characters": 2431,
+      "table_captions": [],
+      "figure_captions": []
+    },
+    {
+      "page": 19,
+      "characters": 2323,
+      "table_captions": [],
+      "figure_captions": []
+    },
+    {
+      "page": 20,
+      "characters": 307,
+      "table_captions": [],
+      "figure_captions": []
+    }
+  ]
+}

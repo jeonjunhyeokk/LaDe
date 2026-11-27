@@ -1,0 +1,14 @@
+{
+  "completed_new_fits": 1524,
+  "threshold_rows_verified": 972,
+  "retained_hgb_seed_membership_verified": true,
+  "default_threshold_matches_primary_binary": true,
+  "joint_importance_model_seeds": 12,
+  "joint_importance_perturbation_evaluations": 1200,
+  "subdaily_preprocessing_splits_verified": true,
+  "references": 30,
+  "all_references_cited": true,
+  "tables": 8,
+  "figures": 5,
+  "source_unchanged": true
+}

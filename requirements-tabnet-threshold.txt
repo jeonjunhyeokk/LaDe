@@ -1,0 +1,7 @@
+# CPU torch is installed first using the index command in README_TABNET_THRESHOLD.md.
+torch==2.8.0
+pytorch-tabnet==4.1.0
+numpy==1.26.4
+pandas==2.2.1
+scikit-learn==1.8.0
+matplotlib==3.8.3

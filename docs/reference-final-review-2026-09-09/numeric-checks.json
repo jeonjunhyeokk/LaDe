@@ -1,0 +1,264 @@
+{
+  "pickup": {
+    "hist_gradient_boosting": {
+      "combinations": 243,
+      "negative_rate": 0.9670781893004116,
+      "mean_delta": -0.45982502042750406,
+      "median_delta": -0.45816794661413596,
+      "min_delta": -1.0380342655422368,
+      "max_delta": 0.10702174062448577,
+      "raw_mae_values": [
+        27.89815299863821,
+        28.278927685530597
+      ]
+    },
+    "xgboost": {
+      "combinations": 242,
+      "negative_rate": 1.0,
+      "mean_delta": -1.44571663181049,
+      "median_delta": -1.4429505401441869,
+      "min_delta": -2.0137944011037376,
+      "max_delta": -0.9043393891306017,
+      "raw_mae_values": [
+        29.477484211636423
+      ]
+    },
+    "config_counts": {
+      "xgboost,hist_gradient_boosting; seeds=42,7,2024": 242,
+      "hist_gradient_boosting; seeds=42": 1
+    }
+  },
+  "delivery": {
+    "hist_gradient_boosting": {
+      "combinations": 243,
+      "negative_rate": 0.15637860082304528,
+      "mean_delta": 0.3059858811980381,
+      "median_delta": 0.27180403159568556,
+      "min_delta": -0.4013171888600482,
+      "max_delta": 1.3704991326852394,
+      "raw_mae_values": [
+        35.44690016190051
+      ]
+    },
+    "xgboost": {
+      "combinations": 243,
+      "negative_rate": 1.0,
+      "mean_delta": -1.5517308647538945,
+      "median_delta": -1.5597666856341306,
+      "min_delta": -2.341271272758412,
+      "max_delta": -0.6982837407555351,
+      "raw_mae_values": [
+        37.46874379953537
+      ]
+    },
+    "config_counts": {
+      "xgboost,hist_gradient_boosting; seeds=42,7,2024": 243
+    }
+  },
+  "main_matrix": [
+    {
+      "dataset": "delivery",
+      "freq_minutes": "30",
+      "model": "hist_gradient_boosting",
+      "binary_mae": "1.5345410335693792",
+      "binary_wape": "33.4047429476544",
+      "raw_mae": "1.5362893710701926",
+      "raw_wape": "33.442801731044874",
+      "baseline_mae": "1.5356311269307168",
+      "baseline_wape": "33.42847270640821",
+      "binary_minus_raw_mae": "-0.0017483375008133795",
+      "binary_minus_baseline_mae": "-0.0010900933613375852",
+      "binary_minus_raw_wape": "-0.038058783390475526",
+      "binary_minus_baseline_wape": "-0.02372975875380945",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "True"
+    },
+    {
+      "dataset": "delivery",
+      "freq_minutes": "30",
+      "model": "xgboost",
+      "binary_mae": "1.5316002235123538",
+      "binary_wape": "33.34072575823829",
+      "raw_mae": "1.5322158374136132",
+      "raw_wape": "33.35412678413249",
+      "baseline_mae": "1.5308007224071594",
+      "baseline_wape": "33.32332177338474",
+      "binary_minus_raw_mae": "-0.0006156139012594153",
+      "binary_minus_baseline_mae": "0.0007995011051944445",
+      "binary_minus_raw_wape": "-0.013401025894197005",
+      "binary_minus_baseline_wape": "0.017403984853551435",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "delivery",
+      "freq_minutes": "60",
+      "model": "hist_gradient_boosting",
+      "binary_mae": "2.984155472992208",
+      "binary_wape": "32.47743556646588",
+      "raw_mae": "2.9917908036419525",
+      "raw_wape": "32.560533099905406",
+      "baseline_mae": "2.9808471167046537",
+      "baseline_wape": "32.441429758748285",
+      "binary_minus_raw_mae": "-0.007635330649744532",
+      "binary_minus_baseline_mae": "0.003308356287554215",
+      "binary_minus_raw_wape": "-0.08309753343952764",
+      "binary_minus_baseline_wape": "0.03600580771759354",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "delivery",
+      "freq_minutes": "60",
+      "model": "xgboost",
+      "binary_mae": "2.985278099530704",
+      "binary_wape": "32.48965343895918",
+      "raw_mae": "2.9857197582916952",
+      "raw_wape": "32.49446014024611",
+      "baseline_mae": "2.9877004854648326",
+      "baseline_wape": "32.516016972563506",
+      "binary_minus_raw_mae": "-0.0004416587609910039",
+      "binary_minus_baseline_mae": "-0.002422385934128357",
+      "binary_minus_raw_wape": "-0.004806701286931059",
+      "binary_minus_baseline_wape": "-0.026363533604325085",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "True"
+    },
+    {
+      "dataset": "delivery",
+      "freq_minutes": "1440",
+      "model": "hist_gradient_boosting",
+      "binary_mae": "36.06624676773348",
+      "binary_wape": "16.605961172236007",
+      "raw_mae": "35.44690016190051",
+      "raw_wape": "16.320795772163944",
+      "baseline_mae": "35.946236600129794",
+      "baseline_wape": "16.550704960068035",
+      "binary_minus_raw_mae": "0.6193466058329733",
+      "binary_minus_baseline_mae": "0.12001016760368799",
+      "binary_minus_raw_wape": "0.2851654000720636",
+      "binary_minus_baseline_wape": "0.05525621216797205",
+      "supports_binary_over_raw_mae": "False",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "delivery",
+      "freq_minutes": "1440",
+      "model": "xgboost",
+      "binary_mae": "36.36964907102057",
+      "binary_wape": "16.745656519533963",
+      "raw_mae": "36.7460307928879",
+      "raw_wape": "16.918953738385692",
+      "baseline_mae": "36.025661104441205",
+      "baseline_wape": "16.587274338723187",
+      "binary_minus_raw_mae": "-0.37638172186733243",
+      "binary_minus_baseline_mae": "0.3439879665793626",
+      "binary_minus_raw_wape": "-0.17329721885172944",
+      "binary_minus_baseline_wape": "0.1583821808107757",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "pickup",
+      "freq_minutes": "30",
+      "model": "hist_gradient_boosting",
+      "binary_mae": "1.3274757812617086",
+      "binary_wape": "22.784321114225573",
+      "raw_mae": "1.3278222161291933",
+      "raw_wape": "22.79026719880004",
+      "baseline_mae": "1.3242467928926962",
+      "baseline_wape": "22.728899908873142",
+      "binary_minus_raw_mae": "-0.00034643486748464625",
+      "binary_minus_baseline_mae": "0.00322898836901242",
+      "binary_minus_raw_wape": "-0.005946084574468102",
+      "binary_minus_baseline_wape": "0.055421205352431",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "pickup",
+      "freq_minutes": "30",
+      "model": "xgboost",
+      "binary_mae": "1.3201141901892577",
+      "binary_wape": "22.657969389189265",
+      "raw_mae": "1.3203196340915602",
+      "raw_wape": "22.66149555509534",
+      "baseline_mae": "1.319083502780897",
+      "baseline_wape": "22.640279037913583",
+      "binary_minus_raw_mae": "-0.00020544390230248233",
+      "binary_minus_baseline_mae": "0.0010306874083607642",
+      "binary_minus_raw_wape": "-0.003526165906073686",
+      "binary_minus_baseline_wape": "0.017690351275682303",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "pickup",
+      "freq_minutes": "60",
+      "model": "hist_gradient_boosting",
+      "binary_mae": "2.28055261462792",
+      "binary_wape": "19.552927577763136",
+      "raw_mae": "2.2709310735425885",
+      "raw_wape": "19.470434722820325",
+      "baseline_mae": "2.275212835939062",
+      "baseline_wape": "19.507145557512946",
+      "binary_minus_raw_mae": "0.009621541085331309",
+      "binary_minus_baseline_mae": "0.005339778688857599",
+      "binary_minus_raw_wape": "0.08249285494281011",
+      "binary_minus_baseline_wape": "0.04578202025018996",
+      "supports_binary_over_raw_mae": "False",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "pickup",
+      "freq_minutes": "60",
+      "model": "xgboost",
+      "binary_mae": "2.2739200581531205",
+      "binary_wape": "19.49606158152374",
+      "raw_mae": "2.261156080133814",
+      "raw_wape": "19.386626203354936",
+      "baseline_mae": "2.266289045982179",
+      "baseline_wape": "19.430635058422983",
+      "binary_minus_raw_mae": "0.01276397801930651",
+      "binary_minus_baseline_mae": "0.007631012170941531",
+      "binary_minus_raw_wape": "0.10943537816880422",
+      "binary_minus_baseline_wape": "0.0654265231007578",
+      "supports_binary_over_raw_mae": "False",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "pickup",
+      "freq_minutes": "1440",
+      "model": "hist_gradient_boosting",
+      "binary_mae": "28.08235962157462",
+      "binary_wape": "10.134110380689036",
+      "raw_mae": "28.278927685530594",
+      "raw_wape": "10.205046102768376",
+      "baseline_mae": "27.892995768294977",
+      "baseline_wape": "10.065774449623818",
+      "binary_minus_raw_mae": "-0.19656806395597215",
+      "binary_minus_baseline_mae": "0.18936385327964445",
+      "binary_minus_raw_wape": "-0.07093572207934074",
+      "binary_minus_baseline_wape": "0.06833593106521718",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "False"
+    },
+    {
+      "dataset": "pickup",
+      "freq_minutes": "1440",
+      "model": "xgboost",
+      "binary_mae": "28.12016805986258",
+      "binary_wape": "10.14775435121341",
+      "raw_mae": "29.55782645275599",
+      "raw_wape": "10.666563633611196",
+      "baseline_mae": "28.48769724747848",
+      "baseline_wape": "10.280384992142992",
+      "binary_minus_raw_mae": "-1.437658392893411",
+      "binary_minus_baseline_mae": "-0.3675291876159008",
+      "binary_minus_raw_wape": "-0.5188092823977861",
+      "binary_minus_baseline_wape": "-0.1326306409295821",
+      "supports_binary_over_raw_mae": "True",
+      "supports_binary_over_baseline_mae": "True"
+    }
+  ]
+}

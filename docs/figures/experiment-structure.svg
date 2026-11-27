@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="848" viewBox="0 0 1600 848" role="img" aria-labelledby="experiment-structure-title experiment-structure-desc">
+<title id="experiment-structure-title">Experimental framework</title>
+<desc id="experiment-structure-desc">Shared task construction and controlled weather comparisons feed primary model evaluation, threshold sensitivity, group permutation importance and a separate auxiliary TabNet analysis.</desc>
+<defs>
+<marker id="framework-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#111111" /></marker>
+<marker id="framework-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#99633c" /></marker>
+<marker id="framework-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M 0 0 L 8 3 L 0 6 Z" fill="#395c78" /></marker>
+</defs><rect width="1600" height="848" fill="white" />
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif" fill="#222222">
+<rect x="40" y="468" width="344" height="356" fill="#ffe6cb" stroke="#c7b77f" stroke-width=".8" />
+<text x="56" y="496" font-size="20" font-weight="700" fill="#111111" text-anchor="start">Primary performance</text>
+<rect x="432" y="468" width="344" height="248" fill="#fff2c9" stroke="#c7b77f" stroke-width=".8" />
+<text x="448" y="496" font-size="20" font-weight="700" fill="#111111" text-anchor="start">Predictive contribution</text>
+<rect x="824" y="468" width="344" height="248" fill="#ffe6cb" stroke="#c7b77f" stroke-width=".8" />
+<text x="840" y="496" font-size="20" font-weight="700" fill="#111111" text-anchor="start">Threshold sensitivity</text>
+<rect x="1216" y="468" width="344" height="248" fill="#fff2c9" stroke="#c7b77f" stroke-width=".8" />
+<text x="1232" y="496" font-size="20" font-weight="700" fill="#111111" text-anchor="start">Auxiliary TabNet analysis</text>
+<path d="M 600 100 V 124" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 1000 100 V 124" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 800 200 V 224" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 800 300 V 324" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 600 400 V 424 Q 600 432 592 432 H 348 Q 340 432 340 440 V 516" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 880 400 V 416 Q 880 424 888 424 H 1112 Q 1120 424 1120 432 V 516" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 968 400 V 408 Q 968 416 976 416 H 1512 Q 1520 416 1520 424 V 516" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 212 592 V 624" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 212 700 V 732" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 368 556 H 448" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 604 592 V 624" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 996 592 V 624" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<path d="M 1388 592 V 624" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#framework-arrow)" />
+<g id="framework-D">
+<rect x="432" y="24" width="340" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+<text x="602" y="52" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">LaDe events</text>
+<text x="602" y="76" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Pickup / Delivery · 5 cities</text>
+</g>
+<g id="framework-W">
+<rect x="824" y="24" width="340" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+<text x="994" y="52" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Hourly weather</text>
+<text x="994" y="76" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">May–October 2020</text>
+</g>
+<g id="framework-P">
+<rect x="584" y="124" width="440" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="804" y="152" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Regional demand</text>
+<text x="804" y="176" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">30 min / 1 h / 1 day</text>
+</g>
+<g id="framework-C">
+<rect x="584" y="224" width="440" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="804" y="252" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Common sample and split</text>
+<text x="804" y="276" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Train / Val / Test: 70 / 15 / 15%</text>
+</g>
+<g id="framework-R">
+<rect x="584" y="324" width="440" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+<text x="804" y="352" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Weather inputs</text>
+<text x="804" y="376" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">None · Raw · Binary · Raw + binary</text>
+</g>
+<g id="framework-M">
+<rect x="56" y="516" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+<text x="212" y="544" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">XGBoost / HGB</text>
+<text x="212" y="568" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">3 seeds · 144 fits</text>
+</g>
+<g id="framework-E">
+<rect x="56" y="624" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="212" y="652" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Test performance</text>
+<text x="212" y="676" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">MAE / WAPE</text>
+</g>
+<g id="framework-Q">
+<rect x="56" y="732" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="212" y="760" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Task-dependent effects</text>
+<text x="212" y="784" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Target · Interval · Model</text>
+</g>
+<g id="framework-G">
+<rect x="448" y="516" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="604" y="544" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Group permutation</text>
+<text x="604" y="568" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Pickup / Delivery · 1 day</text>
+</g>
+<g id="framework-GE">
+<rect x="448" y="624" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+
+<text x="604" y="652" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Feature-group contributions</text>
+<text x="604" y="676" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Validation ΔMAE · RQ3</text>
+</g>
+<g id="framework-T">
+<rect x="840" y="516" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+<text x="996" y="544" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Pickup / Delivery · 1 day</text>
+<text x="996" y="568" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">243 threshold combinations</text>
+</g>
+<g id="framework-TE">
+<rect x="840" y="624" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+<text x="996" y="652" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Threshold robustness</text>
+<text x="996" y="676" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Binary–raw ΔMAE</text>
+</g>
+<g id="framework-N">
+<rect x="1232" y="516" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+<text x="1388" y="544" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Pickup · 1 day</text>
+<text x="1388" y="568" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">15 seeds · 60 fits</text>
+</g>
+<g id="framework-NE">
+<rect x="1232" y="624" width="312" height="76" fill="#d6e9fa" stroke="#8198aa" stroke-width=".8" />
+
+
+
+
+
+<text x="1388" y="652" font-size="20" font-weight="700" fill="#111111" text-anchor="middle">Stability and importance</text>
+<text x="1388" y="676" font-size="20" font-weight="400" fill="#111111" text-anchor="middle">Seed variability · RQ1 / RQ3</text>
+</g>
+
+</g></svg>

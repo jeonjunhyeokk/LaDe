@@ -1,0 +1,35 @@
+flowchart TB
+    %% Source: user-provided experimental framework.
+    %% The threshold grid contains 243 candidate combinations.
+    %% The local pickup XGBoost archive currently contains 242 combinations.
+    D["LaDe pickup and delivery events<br/>Five cities"]
+    W["City-level hourly weather<br/>May–October 2020"]
+    D --> P
+    W --> P
+    P["Task-specific dataset construction<br/>City–region demand at 30-min, 1-h and 1-day intervals<br/>History, calendar, spatial identifiers and weather"]
+    P --> C["Controlled comparison protocol<br/>Identical eligible observations across representations<br/>Chronological train / validation / test split: 70 / 15 / 15%"]
+    C --> R["Weather representation settings<br/>None · Raw numeric · Binary · Raw + binary"]
+    subgraph MAIN["Primary performance analysis"]
+        M["XGBoost and HistGradientBoosting<br/>2 targets × 3 intervals × 4 representations<br/>2 models × 3 seeds = 144 fits"]
+        E["Test-set evaluation<br/>MAE and WAPE<br/>Binary versus raw; each representation versus none"]
+        Q["Representation effects across tasks<br/>Comparison by target, interval and model<br/>RQ1 and RQ2"]
+        M --> E --> Q
+    end
+    R --> M
+    subgraph SENS["Threshold sensitivity analysis"]
+        T["Pickup and delivery: 1-day tasks<br/>XGBoost and HistGradientBoosting<br/>Five thresholds × three levels: 243 candidate combinations"]
+        TE["Robustness of binary-versus-raw differences<br/>Distribution of MAE differences<br/>Proportion of combinations favoring binary"]
+        T --> TE
+    end
+    R --> T
+    subgraph INTERP["Relative predictive contribution"]
+        G["Group permutation importance<br/>Pickup and delivery: 1-day tasks<br/>Raw + binary representation"]
+        GE["Change in validation MAE after group permutation<br/>History · Calendar · Spatial identifiers<br/>Raw weather · Binary weather<br/>RQ3"]
+        M --> G --> GE
+    end
+    subgraph AUX["Auxiliary TabNet analysis"]
+        N["Pickup: 1-day task<br/>4 representations × 15 seeds = 60 fits"]
+        NE["Mean performance and seed variability<br/>Feature selection and group importance<br/>Auxiliary evidence for RQ1 and RQ3"]
+        N --> NE
+    end
+    R --> N

@@ -1,0 +1,39 @@
+flowchart TB
+    %% Logical schema before categorical encoding.
+    %% AOI is excluded; aoi_id is internally set to "all".
+    subgraph EVENTS["Event records and demand series"]
+        P["Pickup events<br/>order_id | city | region_id | pickup_time"]
+        D["Delivery events<br/>order_id | city | region_id | delivery_time"]
+        A["Validate required fields and timestamps<br/>Remove duplicate events<br/>Process pickup and delivery separately"]
+        B["Aggregate events into 30-min demand counts<br/>Sum counts for 1-h and 1-day tasks<br/>city | region_id | datetime | order_count"]
+        G["Construct a regular time grid within each region<br/>Insert missing intervals between the first and last timestamps<br/>Fill missing demand counts with zero"]
+        P --> A
+        D --> A
+        A --> B --> G
+    end
+    subgraph FEATURES["Demand and calendar features"]
+        H["Generate history features within each region<br/>Lagged counts: shift by the specified interval<br/>Rolling means: shift by one step before averaging"]
+        L["Task-specific history<br/>30 min: lags 30, 60, 90, 1440, 10080 min; rolling 90, 1440 min<br/>1 h: lags 60, 120, 180, 1440, 10080 min; rolling 180, 1440 min<br/>1 day: lags 1440, 10080 min; no rolling means"]
+        C["Add calendar features from datetime<br/>Time, weekday, month and holiday-related variables"]
+        G --> H --> C
+        L -.-> H
+    end
+    subgraph WEATHER["Weather representation and temporal aggregation"]
+        W["Hourly city-level weather<br/>city | datetime | temp | precip | humidity | wind | cloudcover"]
+        I["Construct hourly binary indicators<br/>Rain · Heavy rain · Hot · Humid · Windy · Cloudy"]
+        WA["Aggregate weather to the task interval<br/>Precipitation: sum<br/>Other numeric variables: mean<br/>Binary indicators: mean"]
+        W --> I --> WA
+    end
+    C --> J
+    WA --> J
+    J["Join demand features and weather<br/>Keys: city and matching time bucket"]
+    J --> S["Select the common sample<br/>Retain rows with all required history, raw weather and binary weather<br/>Use the same rows for all four representation settings"]
+    S --> F["Modeling table: one row per region and time interval<br/>city | region_id | datetime | history | calendar | raw weather | binary weather | order_count"]
+    F --- N["Retained rows: 30 min / 1 h / 1 day<br/>Pickup: 1,096,879 / 548,504 / 22,935<br/>Delivery: 1,377,762 / 688,932 / 28,789"]
+    F --> V["Select representation-specific input columns<br/>Common features + None / Raw / Binary / Raw + binary"]
+    V --> T["Split by ordered unique timestamps<br/>Training 70% | Validation 15% | Test 15%<br/>All regions at the same timestamp remain in the same split"]
+    T --> X["Input matrix X<br/>History + calendar + one-hot spatial identifiers + selected weather<br/>Align validation and test columns to training columns"]
+    T --> Y["Target vector y<br/>order_count for the corresponding region and time interval"]
+    %% datetime is a split key, not an input feature.
+    %% Daily binary features are proportions of hourly states, not necessarily 0/1.
+    %% No weather interpolation is assumed.

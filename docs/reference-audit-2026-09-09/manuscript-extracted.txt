@@ -1,0 +1,266 @@
+SOURCE: /Users/jeonjunhyeok/Desktop/Lab/Delivery/LaDe/docs/전준혁_LADE_수정중(Conclusion까지수정완).docx
+
+P000: 도시 물류 수요예측에서 날씨 표현 방식의 영향 분석
+P001: LaDe Pickup/Delivery Demand를 중심으로
+P002: 초록
+P003: 본 연구는 도시 물류 수요예측에서 날씨 정보를 raw numeric weather 변수로 투입하는 방식과 운영 상태 기반의 binary weather encoding으로 재구성하는 방식이 예측 성능과 해석 가능성에 어떤 차이를 만드는지 분석한다. 기존 수요예측 연구에서는 기온, 강수량, 습도, 풍속, 운량과 같은 수치형 날씨 변수를 외생변수로 사용하는 경우가 많았다. 그러나 동일한 날씨 정보를 어떤 형태로 표현하느냐가 예측 성능에 미치는 영향은 상대적으로 충분히 검토되지 않았다. 본 연구는 LaDe dataset의 pickup demand와 delivery demand를 분리하고, 30분, 1시간, 1일 예측 horizon에서 no-weather, raw numeric weather, binary operational weather encoding, raw plus binary 설정을 비교하였다. 실험 결과, binary weather encoding은 pickup 1-day forecasting에서 raw numeric weather보다 평균 MAE를 0.82 낮추며 가장 뚜렷한 성능 개선을 보였다. 반면 이러한 효과는 delivery demand와 30분 및 1시간 예측에서는 일관되게 나타나지 않았다. Feature importance 분석에서도 날씨 정보는 수요 이력이나 공간적 특성을 대체하는 핵심 변수라기보다, 특정 예측 조건에서 성능 향상에 기여하는 보조적 정보로 나타났다. 이 결과는 도시 물류 수요예측에서 날씨 정보의 사용 여부만큼이나, 예측 대상과 시간 범위에 맞는 표현 방식을 선택하는 것이 중요함을 보여준다.
+P004: 주요어: 도시 물류, 수요예측, 날씨 feature, binary encoding, feature representation, data-centric AI, LaDe dataset
+P005: 1. Introduction
+P006: Last-mile logistics와 on-demand food delivery 플랫폼에서 수요예측은 단순한 통계적 예측 문제가 아니라 배차, 라이더 운영, 지역별 capacity planning, 처리량 관리, 서비스 수준 유지와 직접 연결되는 운영 의사결정 문제이다. 도시 물류 수요는 시간대, 요일, 휴일, 지역 특성, 과거 수요의 반복성, 날씨 등 여러 요인의 영향을 동시에 받는다. 특히 pickup과 delivery는 모두 도시 물류 수요에 포함되지만, 수요가 발생하는 과정과 운영상의 제약이 서로 다를 수 있으므로 동일한 target으로 묶어 해석하기 어렵다. 기존 urban delivery demand forecasting 연구는 공간-시간적 수요 패턴, 간헐적 demand, 계절성, 외생변수를 함께 고려해왔다 [2,3]. 그러나 weather information을 어떤 형태로 표현하여 모델에 입력할 것인지는 상대적으로 충분히 검토되지 않았다. 기존 weather-aware forecasting 연구에서 기온, 강수량, 습도, 풍속, 운량과 같은 수치형 변수를 사용하는 경우가 있다면, 해당 내용을 구체적으로 보여주는 문헌을 추가로 인용해야 한다 [4–6]. 본 연구는 날씨 정보의 사용 여부뿐 아니라, 동일한 날씨 정보를 raw numeric feature와 binary operational state로 표현했을 때 예측 결과가 달라지는지에 주목한다. 이러한 representation 차이를 실제 도시 물류 데이터에서 검토하기 위해 본 연구는 LaDe dataset을 사용한다 [1]. LaDe는 last-mile delivery와 pickup event를 포함하는 공개 dataset으로, 서로 다른 수요 유형과 forecast horizon에서 weather representation을 비교할 수 있는 실증적 환경을 제공한다. 본 연구에서는 pickup demand와 delivery demand를 분리하고, 30-minute, 60-minute, 1-day horizon에서 raw numeric weather와 binary operational weather encoding을 비교한다. 
+P007: 따라서 우리는 다음과 같은 Research Question을 제안한다.
+P008: RQ1: 동일한 dataset, split, model family 조건에서 binary operational weather encoding은 raw numeric weather보다 예측 성능을 개선하는가? 
+P009: RQ2: weather representation effect 는pickup과 delivery, 그리고 시간 간격의 변화 사이에서 어떻게 달라지는가? 
+P010: RQ3: weather feature는 demand history, calendar, spatial categorical feature와 비교할 때 어떤 상대적 예측 기여를 가지며, 그 해석은 tree-based model과 TabNet evidence 사이에서 일관적인가?
+P011: 본 연구의 기여는 네 가지이다. 첫째, 날씨 feature의 단순 추가 여부가 아니라 weather representation 자체를 비교한다. 둘째, pickup과 delivery를 분리하고 horizon별 matrix를 구성하여 representation effect의 일반화 범위를 검토한다. 셋째, 성능 지표와 group permutation importance, TabNet feature selection을 함께 사용하여 weather feature의 역할을 성능과 해석 관점에서 동시에 평가한다. 넷째, binary encoding의 효과를 모든 조건에 일반화하지 않고, pickup 1-day에서는 상대적으로 유효하지만 delivery와 short-horizon forecasting에서는 제한적일 수 있음을 조건별로 제시한다.
+P012: 2. Related Work
+P013: 도시 물류 및 on-demand delivery demand forecasting 연구는 수요의 공간적 이질성과 시간적 반복성을 동시에 다루어야 한다. Hess et al.은 meal delivery 플랫폼에서 grid 단위 near-term demand forecasting이 predictive routing에 직접 연결된다고 보았고, intermittent demand와 double seasonality가 모델 평가와 선택을 어렵게 만든다고 설명하였다 [2]. Yu et al.은 on-demand food delivery 수요를 spatial-temporal prediction 문제로 정의하고 attention-based ConvLSTM 구조를 적용하였다 [3]. 이러한 연구 흐름은 본 연구의 task 설정, 즉 city, region, AOI와 시간 단위 demand를 함께 고려하는 설계와 직접적으로 연결된다.
+P014: 날씨 정보를 forecasting에 활용하려는 연구도 여러 도메인에서 축적되어 왔다. E-commerce operations에서는 weather information이 주문량 예측과 운영 자원 계획에 가치를 제공할 수 있음이 보고되었고 [4], retail sales forecasting에서는 weather impact를 데이터 기반으로 정량화하려는 연구가 수행되었다 [5]. 최근 연구는 time-shifted weather features와 machine learning을 결합하여 weather information의 추가 설명력을 평가하였다 [7]. 이들 연구는 날씨가 수요예측에서 의미 있는 외생변수일 수 있음을 보여주지만, 대부분은 weather variable을 어떻게 표현해야 하는지보다는 weather data를 포함할지 여부에 초점을 둔다.
+P015: 본 연구가 위치하는 gap은 바로 이 지점이다. 기존 연구가 weather-aware forecasting의 유용성을 보여주었다면, 본 연구는 같은 weather information이 raw numeric representation으로 입력될 때와 operational binary state로 입력될 때 예측 성능과 해석이 어떻게 달라지는지를 비교한다. 이 비교는 단일 모델의 성능 개선을 주장하기보다, feature representation이 모델이 접근하는 신호의 형태를 바꿀 수 있다는 data-centric AI의 문제의식과 맞닿아 있다 [6].
+P016: 방법론적으로 본 연구는 XGBoost와 histogram-based gradient boosting을 primary evidence로 사용하고, TabNet을 auxiliary interpretability evidence로 사용한다. Gradient boosting 계열은 tabular forecasting에서 강한 기준선으로 널리 사용되며 [8,9], XGBoost는 sparse data와 scalable tree boosting을 체계화한 대표적 구현이다 [8]. HistGradientBoostingRegressor는 scikit-learn의 histogram-based gradient boosting 구현으로 큰 표본에서 효율적인 학습을 지원한다 [10]. 
+P017: 종합하면, 선행연구는 도시 물류 수요예측의 operational importance, weather information의 잠재적 가치, tabular forecasting model의 강한 기준선을 각각 제공한다. 그러나 pickup과 delivery를 분리하고, horizon별로 raw numeric weather와 binary operational weather encoding을 동일 조건에서 비교하며, 성능 변화와 feature importance를 함께 해석하는 연구는 제한적이다. 본 연구는 이러한 공백을 보완하기 위해 pickup과 delivery demand를 서로 다른 forecast horizon에서 예측하고, 동일한 모델과 데이터 분할 조건에서 weather representation에 따른 성능 차이를 비교한다. 또한 feature importance 분석을 통해 관찰된 성능 차이가 weather information의 활용 방식과 어떻게 연결되는지 함께 검토한다
+P018: 3. Experimental Design
+P019: Fig. 1은 날씨 표현 방식의 영향을 평가하기 위한 전체 실험 설계를 보여준다. Pickup과 delivery를 각각 30분, 1시간, 1일 단위의 예측 과제로 구성하고 동일한 표본과 시간순 데이터 분할 조건에서 네 가지 날씨 표현을 비교하였다. 주 분석에서는 XGBoost와 HGB의 성능을 비교하였으며 일 단위 과제에서는 임계값 민감도와 그룹 순열 중요도를 추가로 평가하였다. TabNet은 pickup의 일 단위 과제에 별도로 적용하여 초기화 seed에 따른 성능 변동과 특성 중요도를 보조적으로 검토하였다.
+P020: Fig. 1. Overall experimental framework for evaluating weather representations in urban logistics demand forecasting.
+P021: 3.1 Dataset and Prediction Tasks
+P022: 본 연구는 LaDe dataset [1]의 pickup event와 delivery event를 각각 별도의 시계열 수요예측 문제로 변환하였다. Pickup demand는 pickup/.csv의 pickup_time을 기준 시각으로 삼았고, delivery demand는 delivery/.csv의 delivery_time을 기준 시각으로 사용하였다. 원본 pickup record는 2020-05-01 07:32:00부터 2020-10-31 23:01:00까지 분포하며, delivery record는 2020-01-11 19:20:00부터 2020-12-31 21:03:00까지 분포한다. 다만 본 연구의 weather-aware experiment는 hourly city-level weather data가 확보된 2020-05-01부터 2020-10-31까지의 기간을 중심으로 수행하였다. 또한 원본 event record는 order_id, city, region_id, event timestamp를 기준으로 정리한 뒤, event timestamp를 예측 단위에 맞는 시간 bucket으로 내림 처리하였다. 이후 city-region-time 단위로 order_count를 합산하여 수요 시계열을 구성하였다. 본 실험에서는 AOI 수준의 희소성을 줄이고 city-level weather와 안정적으로 결합하기 위해 AOI를 집계 key에서 제외하고, city-region 단위의 demand table을 사용하였다. 30-minute demand table을 기본 시간 단위로 구성한 뒤, 60-minute와 1-day demand table은 더 큰 시간 단위로 다시 집계하였다.
+P023: 모델 입력 단계에서는 각 city-region 조합에 대해 dense time grid를 생성하고, 관측되지 않은 시간 bucket의 order_count는 0으로 채웠다. 이후 forecast horizon에 맞추어 lagged demand와 rolling demand feature를 생성하였다. 30-minute task에서는 30, 60, 90, 1440, 10080분 lag와 90, 1440분 rolling mean을 사용하였고, 60-minute task에서는 60, 120, 180, 1440, 10080분 lag와 180, 1440분 rolling mean을 사용하였다. 1-day task에서는 1440분 및 10080분 lag를 사용하되 rolling mean은 사용하지 않았다. Calendar feature와 weather feature를 결합한 뒤에는 history feature와 weather feature가 모두 관측되는 common sample만 최종 모델 입력으로 사용하였다. 최종 모델 입력 기간은 pickup의 경우 history feature 결측 제거 이후 2020-05-08부터 2020-10-31까지이며, delivery의 경우 weather coverage에 따라 2020-05-01부터 2020-10-31까지로 제한된다. 데이터는 무작위로 나누지 않고 시간순으로 분할하였다. 각 target-horizon 조합에서 고유 timestamp를 기준으로 앞 70%를 training set, 다음 15%를 validation set, 마지막 15%를 test set으로 사용하였으며, 별도의 고정 test window는 지정하지 않았다.
+P024: Fig. 2는 원본 이벤트 기록을 모델 입력과 예측 목표로 구성하는 과정을 보여준다. 지역별 수요를 일정한 시간 간격으로 집계하고 빈 구간을 보완한 뒤 과거 수요와 달력 특성을 생성하여 도시별 날씨와 결합하였다. 네 가지 날씨 표현을 비교할 때는 수요 이력과 날씨 정보가 모두 있는 공통 표본을 사용하고 입력에 포함하는 날씨 열만 달리하였다. 최종 표의 각 행은 특정 지역과 시간 구간에 대응하며 해당 구간의 수요를 목표값으로 사용하였다. 시간순으로 데이터를 분할한 뒤 범주형 변수를 인코딩하여 입력 행렬 X와 목표 벡터 y를 구성하였다.
+P025: Fig. 2. Dataset construction and preprocessing pipeline.
+P027: Table 1에는 LaDe 이벤트 자료로 구성한 pickup과 delivery 예측 과제의 기준 시각, 원본 이벤트 수, 공간적 범위, 예측 시간 간격, 최종 모델링 표본 수를 정리하였다. 본 연구에서는 물품 수거와 배송에서 날씨 표현 방식의 효과가 다르게 나타나는지 확인하기 위해 pickup과 delivery를 별도의 예측 대상으로 설정하였다. 각 수요를 30분, 1시간, 1일 단위로 예측하고 이진 날씨 표현이 원시 수치형 표현 및 날씨를 사용하지 않는 기준선보다 예측 오차를 줄이는지 비교하였다. 수요 유형과 시간 간격에 따른 성능 차이도 살펴보아 특정 과제에서 관찰된 효과가 다른 예측 조건에서도 유지되는지 검토하였다.
+P029: Target type
+P030: Forecast horizons
+P031: Event
+P032: timestamp
+P033: Raw events
+P034: Spatial
+P035: coverage
+P036: Final modeling
+P037: rows
+P038: pickup demand
+P039: 30 min, 60 min, 1 day
+P040: Pickup_time
+P041: 6,136,147
+P042: 5 cities,
+P043: 135 regions
+P044: 24,536 AOIs
+P045: 1,096,879 /
+P046: 548,504 /
+P047: 22,935
+P048: delivery demand
+P049: 30 min, 60 min, 1 day
+P050: Delivery_time
+P051: 4,514,661
+P052: 5 cities,
+P053: 168 regions,
+P054: 60,150 AOIs
+P055: 1,377,762 /
+P056: 688,932 /
+P057: 28,789
+P059: Table 1. Prediction task matrix.
+P060: 3.2 Feature Representation Settings
+P061: Feature system은 history features, calendar features, spatial categorical features, weather features로 구성하였다. History features 는 lagged demand와 rolling demand를 포함하며, daily 및 weekly repetition을 포착한다. Calendar features는 hour, day of week, month, weekend, holiday-related indicators를 포함한다. Spatial categorical features는 city, region_id, aoi_id와 같이 지역 또는 AOI 단위의 고정적 차이를 나타내는 변수를 포함한다. Weather representation은 네 가지 조건으로 비교하였다. None 조건은 weather feature를 제거한 baseline이며, raw numeric 조건은 temperature, precipitation, humidity, wind speed, cloud cover를 수치형 feature로 투입한다. Binary 조건은 동일한 원시 날씨 변수를 사전 정의한 운영형 threshold에 따라 rainy, heavy rain, hot, humid, windy, cloudy의 여섯 가지 이진 indicator로 변환한 것이다. Raw plus binary 조건은 원시 수치형 표현과 이진 상태 기반 표현을 동시에 투입하여 두 표현이 상호보완적인지 확인하기 위한 설정이다.
+P062: Table 2. 는 이진 날씨 변수를 구성하기 위해 사용한 threshold를 정리한 것이다. 구체적으로 강수량이 0 mm보다 크면 rainy, 강수량이 5 mm 이상이면 heavy rain, 기온이 30°C보다 높으면 hot, 상대습도가 80% 이상이면 humid, 풍속이 20 km/h 이상이면 windy, 운량이 80% 이상이면 cloudy로 인코딩하였다. 이러한 threshold는 소비자 행동이 실제로 변화하는 인과적 경계로 해석하지 않는다. 본 연구에서는 원시 수치형 날씨 변수를 물류 운영자가 직관적으로 이해할 수 있는 상태 정보로 변환하고, 이를 raw numeric weather와 동일한 예측 protocol 아래에서 비교하기 위한 feature construction rule로 사용하였다.
+P063: Binary feature
+P064: Raw weather variable
+P065: Rule
+P066: Interpretation
+P067: is_rainy
+P068: Precipitation
+P069: precip > 0 mm
+P070: 비가 오는 상태
+P071: is_heavy_rain
+P072: Precipitation
+P073: precip >= 5 mm
+P074: 강한 비가 오는 상태
+P075: is_hot
+P076: Temperature
+P077: temp > 30°C
+P078: 고온 상태
+P079: is_humid
+P080: Relative humidity
+P081: humidity >= 80%
+P082: 고습 상태
+P084: Table 2. Weather binary  settings.
+P085: Binary threshold는 행동 변화의 인과적 경계가 아니라 operational state를 요약하기 위한 feature construction rule로 해석한다. 본 연구는 heavy rain, hot, humidity, wind, cloud threshold의 가능한 조합 전체를 구성한 full-factorial sensitivity analysis를 수행하여, pickup 1-day에서 관찰된 binary-over-raw 결과가 threshold 조합 변화에도 유지되는지 검증하였다. 따라서 threshold는 인과적 전환점이 아니라 예측 표현의 안정성을 평가하기 위한 operational rule로 사용된다.
+P086: 3.3 Models, Metrics, and Interpretation Protocol
+P087: Primary performance evidence는 XGBoost와 HistGradientBoostingRegressor(HGB)를 중심으로 구성하였다. 두 모델은 tabular data와 nonlinear feature interaction에 강한 tree boosting 계열이며, representation의 변화가 모델 구조의 변화로 오인되지 않도록 동일한 model family 안에서 비교하였다 [8-10]. TabNet은 pickup 1-day task에서 15개 seed와 4개 representation 조건으로 수행된 stability and feature selection evidence를 보조적으로 활용하였다 [11]. Random Forest는 일부 예비 실험에는 사용되었으나 full short-horizon matrix의 primary evidence에서는 compute cost와 실험 일관성 문제로 제외하였다. 평가 지표는 MAE, RMSE, WAPE, SMAPE, R2, MASE, Bias등 일반적으로 회귀 예측에 사용되는 지표를 준용하되, 본문 해석은 MAE와 WAPE를 중심으로 수행하였다. MAE는 target scale에서의 절대 오차를 직접 보여주고, WAPE는 demand volume을 고려한 aggregate relative error로 운영 관점에서 해석하기 쉽다. MASE와 같은 scaled error는 시계열 간 비교 가능성을 높이는 대안으로 제안되어 왔다 [12].
+P088: Figure 3은 no-weather baseline 대비 weather representation별 성능 변화를 보여준다. 0보다 작은 값은 weather feature를 사용했을 때 예측 오차가 감소했음을 의미한다. 위쪽 행은 MAE 변화율을, 아래쪽 행은 WAPE 변화량을 나타내며, HGB와 XGBoost 결과를 구분하여 제시하였다. 이를 통해 weather feature의 효과가 target type, forecast horizon, model에 따라 달라지는지 확인할 수 있다. 이 그림은 task별 demand scale이 서로 다른 상황에서 weather feature의 효과를 비교하기 위해 필요하다. pickup과 delivery, 그리고 30-minute, 60-minute, 1-day horizon은 수요 규모가 다르므로 절대 MAE만으로는 공정한 비교가 어렵다. 따라서 baseline 대비 변화율과 WAPE를 함께 제시하여 weather representation이 실제로 오차를 줄였는지 확인하였다. 또한 그 효과가 모든 task에서 일관되게 나타나지 않고 model, target type, horizon에 따라 달라지므로, 본 연구는 단일 지표나 단일 task가 아니라 MAE와 WAPE를 함께 사용해 weather representation의 효과를 평가하였다.
+P090: Fig. 3. Weather representation ablation results relative to the no-weather baseline.
+P091: 4. Results
+P092: 전체 실험에서 binary weather encoding이 모든 예측 과제에서 일관된 우위를 보인 것은 아니다. 가장 뚜렷한 개선은 pickup 1-day forecasting에서 확인되었으며, 이 조건에서 binary representation은 raw numeric weather보다 낮은 예측 오차를 기록했다. 반면 30-minute와 60-minute horizon에서는 성능 차이가 작았고, delivery demand에서는 model에 따라 효과의 방향이 달랐다. 이는 weather representation의 효과가 수요 유형, 예측 horizon, 모델 구조에 따라 달라질 수 있음을 보여준다. 본 장에서는 threshold sensitivity, target-horizon별 성능 차이, group permutation importance, TabNet 기반 보조 분석을 차례로 제시하여 binary weather representation의 효과와 한계를 함께 검토한다.
+P093: 결과는 다음 세 가지 기준에 따라 해석하였다. 첫째, binary_minus_raw_MAE가 음수이면 binary representation의 MAE가 raw numeric representation보다 낮다는 뜻이다. 둘째, binary-over-raw rate가 높더라도 mean delta가 매우 작으면 이를 실질적인 성능 개선으로 단정하지 않고 방향성 신호로 해석하였다. 셋째, binary representation이 raw보다 우수하더라도 none baseline보다 일관되게 낮은 성능을 보이면 weather representation의 실용적 기여는 제한적인 것으로 판단하였다. 이 기준은 “binary가 좋다”는 단순한 결론을 내리기보다, 어떤 조건에서 의미 있는 차이가 나타나는지를 구분하기 위해 적용하였다.
+P094: 4.1 Threshold Sensitivity of Binary Operational Encoding
+P095: Binary operational encoding은 threshold 선택의 영향을 받을 수 있으므로, pickup 1-day에서 관찰된 성능 개선이 단일 threshold rule에만 의존하는지 검토할 필요가 있다. Table 4는 이진 날씨 변수를 구성하기 위해 사용한 threshold 후보들을 정리한 것이다. 본 연구에서는 heavy rain, hot, humid, windy, cloudy 조건에 대해 각각 세 개의 threshold를 설정하고, 이들의 모든 조합으로 full-factorial grid를 구성하였다. 각 조합은 동일한 예측 protocol에서 평가되었으며, 이를 통해 특정 threshold 선택에 따라 weather representation의 효과가 달라지는지 확인하였다.
+P096: Binary weather variable
+P097: Threshold candidates
+P098: Heavy rain
+P099: 3, 5, 8 mm
+P100: Hot
+P101: 28, 30, 32 °C
+P102: Humid
+P103: 75, 80, 85%
+P104: Windy
+P105: 15, 20, 25 km/h
+P106: Cloudy
+P107: 70, 80, 90%
+P114: Table 4. Threshold Candidates for Full-Factorial Binary Weather Grid
+P115: Table 5는 1-day forecasting에서 수행한 full-factorial threshold sensitivity 결과를 정리한 것이다. Runs는 평가된 threshold 조합 수를 의미하며, Binary over raw는 binary weather encoding이 raw numeric weather보다 낮은 MAE를 보인 조합의 비율이다. ΔMAE는 binary MAE에서 raw numeric MAE를 뺀 값이므로, 음수이면 binary encoding이 더 낮은 예측 오차를 보였음을 의미한다.
+P117: Dataset
+P118: Model
+P119: Runs
+P120: Binary over raw
+P121: Mean ΔMAE
+P122: Median ΔMAE
+P123: Best/Worst ΔMAE
+P124: pickup
+P125: HGB
+P126: 243
+P127: 96.7%
+P128: -0.460
+P129: -0.458
+P130: -1.038 / +0.107
+P131: pickup
+P132: XGBoost
+P133: 243
+P134: 100.0%
+P135: -1.446
+P136: -1.443
+P137: -2.014 / -0.904
+P138: delivery
+P139: HGB
+P140: 243
+P141: 15.6%
+P142: +0.306
+P143: +0.272
+P144: -0.401 / +1.370
+P145: delivery
+P146: XGBoost
+P147: 243
+P148: 100.0%
+P149: -1.552
+P150: -1.560
+P151: -2.341 / -0.698
+P152: Table 5. Full-factorial threshold sensitivity for 1-day forecasting.
+P153: Pickup 1-day에서는 binary weather encoding의 효과가 비교적 안정적으로 확인되었다. HGB의 경우 243개 threshold 조합 중 96.7%에서 binary representation이 raw numeric weather보다 낮은 MAE를 보였고, XGBoost에서는 243개 조합 모두에서 같은 방향의 결과가 나타났다. 평균 ΔMAE 역시 HGB -0.460, XGBoost -1.446으로 모두 음수였다. 이는 pickup 1-day에서 확인된 성능 이득이 특정 threshold 하나에 좌우된 결과라기보다, 사전에 설정한 threshold grid 전반에서 대체로 유지된 결과임을 보여준다. 다만, pickup에서도 효과가 완전히 균일했던 것은 아니다. HGB에서는 binary가 raw보다 불리한 조합이 일부 있었고, 이들 조합은 모두 hot threshold 30°C와 cloud threshold 90%를 포함했다. 그러나 worst ΔMAE가 +0.107에 그쳐 악화 폭은 크지 않았으며, XGBoost에서는 모든 조합에서 binary가 raw보다 낮은 MAE를 유지하였다. 따라서 pickup 1-day 결과는 threshold 선택과 무관하다고 단정하기보다는, 일부 예외에도 불구하고 전반적으로 binary advantage가 유지된 사례로 해석하는 것이 적절하다. 또한, Delivery 1-day에서는 pickup과 다른 양상이 나타났다. XGBoost에서는 243개 조합 전체에서 binary representation이 raw numeric weather보다 낮은 MAE를 보였지만, HGB에서는 15.6% 조합에서만 binary가 raw보다 낮은 MAE를 보였다. HGB의 평균 ΔMAE도 +0.306으로 raw numeric weather에 유리하였다. 따라서 full-factorial 결과는 delivery demand에서 binary weather가 항상 유리하다는 결론으로 이어지지 않는다. 오히려 weather representation의 효과가 target type과 model에 따라 달라질 수 있으며, pickup에서 관찰된 binary weather effect를 delivery로 직접 일반화하기 어렵다는 점을 보여준다.
+P154: 4.2 Pickup versus Delivery and Horizon-Specific Behavior
+P155: Pickup demand와 delivery demand의 차이는 본 연구에서 weather representation의 효과를 해석하는 중요한 기준이다. Figure 4은 target type과 forecast horizon에 따라 각 weather representation이 no-weather baseline과 비교해 WAPE를 어떻게 변화시키는지 보여준다. 각 값은 baseline 대비 WAPE 변화량이며, 음수는 baseline보다 예측 오차가 감소했음을 의미한다.
+P157: Figure 4. Target- and horizon-specific effect of weather representation.
+P158: 실험 결과, weather representation의 효과는 pickup과 delivery에서 동일하게 나타나지 않았다. 또한 30-minute, 60-minute, 1-day horizon에서도 효과의 방향과 크기가 서로 달랐다. 일부 조건에서는 binary weather encoding 또는 raw numeric weather feature가 baseline보다 낮은 WAPE를 보였지만, 다른 조건에서는 개선 폭이 작거나 오히려 WAPE가 증가하였다. 이는 특정 weather representation이 모든 target type과 horizon에서 일관되게 우수하지 않다는 점을 보여준다. 따라서 binary weather feature가 도시 물류 수요예측 전반에서 항상 성능을 개선한다고 해석하기는 어렵다. 본 연구의 결과는 weather representation의 유용성이 target type, forecast horizon, model에 따라 조건부로 나타남을 보여준다. weather feature의 효과를 평가할 때는 단일 task나 지표에 의존하기보다 pickup과 delivery, 여러 forecast horizon, MAE와 WAPE를 함께 검토할 필요가 있다.
+P160: 4.3 Group Permutation Importance
+P161: 1-day forecasting에서 feature group별 상대적 기여도를 확인하기 위해 group permutation importance를 계산하였다. 각 feature group을 무작위로 섞은 뒤 validation MAE가 얼마나 변하는지 측정했다. 값이 클수록 해당 feature group의 예측 기여도가 크다는 뜻이며, 0에 가깝거나 음수이면 안정적인 추가 기여를 확인하기 어렵다는 뜻이다.
+P162: Table 5는 pickup과 delivery의 1-day forecasting에서 계산한 group permutation importance를 정리한다. 모든 dataset과 model에서 history group의 importance가 가장 컸다. 그렇다고 weather feature가 유용하지 않은 것은 아니다. Weather group의 importance는 history보다 작았지만, 일부 조건에서는 수요 이력에 더해 예측에 필요한 정보를 제공하는 것으로 나타났다.
+P163: 특히 pickup 1-day의 XGBoost에서는 binary weather group이 0.204의 positive importance를 보였다. Binary weather feature를 섞었을 때 validation MAE가 증가했다는 뜻이며, history feature만으로는 설명되지 않는 정보가 binary representation에 일부 포함되어 있음을 보여준다. 다만 그 중요도는 history group의 197.95보다 훨씬 작았다. 따라서 weather feature는 주된 예측 변수라기보다 성능을 보완하는 추가 정보로 해석하는 것이 적절하다. HGB와 delivery task에서는 binary 및 raw numeric weather group의 importance가 0에 가깝거나 음수로 나타났다. Weather representation의 기여도는 모든 조건에서 같지 않았으며, dataset의 구조, target type, model에 따라 달라졌다. 음수 값은 해당 feature group을 섞었을 때 validation MAE가 오히려 감소했을 가능성을 뜻한다. 따라서 weather feature가 반드시 해롭다고 해석해서는 안 되며, 해당 조건에서 안정적인 positive contribution이 확인되지 않았다고 보는 것이 적절하다.
+P164: Dataset 
+P165: Model
+P166: History
+P167: Categorical ID
+P168: Calendar
+P169: Binary
+P170: Weather
+P171: Raw numeric
+P172: Weather
+P173: Pickup 1-day
+P174: XGBoost
+P175: 197.95
+P176: 2.50
+P177: 1.51
+P178: 0.204
+P179: -0.168
+P180: Pickup 1-day
+P181: HGB
+P182: 198.23
+P183: 0.71
+P184: 1.14
+P185: -0.025
+P186: -0.378
+P187: Delivery 1-day
+P188: XGBoost
+P189: 92.65
+P190: 0.39
+P191: 0.22
+P192: -0.273
+P193: -0.694
+P194: Delivery 1-day
+P195: HGB
+P196: 97.31
+P197: 0.34
+P198: 0.00
+P199: -0.110
+P200: -0.496
+P201: Table 5. Group permutation importance for 1-day forecasting under the raw-plus-binary weather 
+P202: Weather representation은 demand history를 대체하는 핵심 정보는 아니지만, 일부 dataset과 model 조건에서 추가적인 예측 성능 향상에 기여할 수 있는 보조 신호로 나타났다. Weather feature의 유용성은 단순히 사용 여부로 결정되기보다, target과 model에 어떤 representation을 적용하는지에 따라 달라진다고 해석할 수 있다.
+P204: 4.4 TabNet Stability and Feature Importance
+P205: TabNet 실험은 binary weather encoding의 효과가 tree-based model에만 의존하는지 확인하기 위한 보조 분석으로 수행하였다. Pickup 1-day task에서 15개 seed와 4가지 weather representation을 비교했다. 평균 성능에서는 binary representation이 가장 낮은 MAE와 WAPE를 기록했지만, seed별 결과에서는 이러한 우위가 일관되게 재현되지 않았다.
+P206: Table 6은 TabNet의 representation별 평균 성능을 보여준다. Binary representation은 MAE 평균 29.769572와 WAPE 평균 10.742977로 네 가지 representation 중 가장 낮은 값을 기록했다. 평균 성능만 보면 binary weather encoding이 유리한 결과다.
+P207: Representation
+P208: MAE mean
+P209: MAE std
+P210: WAPE mean
+P211: R2 mean
+P212: binary
+P213: 29.769572
+P214: 2.429180
+P215: 10.742977
+P216: 0.948864
+P217: none
+P218: 30.261604
+P219: 2.679014
+P220: 10.920536
+P221: 0.945731
+P222: raw_numeric
+P223: 30.621592
+P224: 2.598823
+P225: 11.050446
+P226: 0.945506
+P227: raw_plus_binary
+P228: 30.175383
+P229: 2.385433
+P230: 10.889422
+P231: 0.946799
+P232: Table 6. TabNet performance summary on pickup 1-day task
+P233: 평균 성능만으로 binary representation의 안정성까지 판단하기는 어렵다. Table 7은 각 seed에서 binary representation과 다른 representation의 MAE 차이를 비교한 결과다. Mean delta MAE는 binary representation의 MAE에서 비교 대상 representation의 MAE를 뺀 값으로, 음수이면 binary representation의 MAE가 더 낮다는 뜻이다. Negative rate는 binary representation이 비교 대상보다 낮은 MAE를 보인 seed의 비율이다.
+P234: Comparison
+P235: Mean delta MAE
+P236: Median delta MAE
+P237: Negative rate
+P238: binary - raw
+P239: -0.852019
+P240: -0.592347
+P241: 60.0%
+P242: binary - none
+P243: -0.492031
+P244: 0.184379
+P245: 46.7%
+P246: raw_plus_binary - binary
+P247: 0.405811
+P248: -0.326432
+P249: 53.3%
+P250: Table 7. Seed-level comparison of TabNet representations on the pickup 1-day task.
+P251: Binary representation은 raw numeric weather보다 평균 MAE가 0.852019 낮았고, 60.0%의 seed에서raw numeric weather보다 낮은 MAE를 보였다. 그러나 no-weather baseline보다 낮은 MAE를 보인비율은 46.7%에 그쳤다. Best representation count에서도 none과 raw plus binary가 각각 5개 seed에서선택되었고, binary representation은 3개 seed에서만 가장 낮은 MAE를 보였다. TabNet은 pickup 1-day 예측에서 원시 수치형 날씨 특성보다 이진 날씨 특성에 상대적으로 더 높은 중요도를 부여하는 경향을 보였다. 본 연구에서는 이를 모델이 어느 날씨 표현을 더 활용하는지 살펴보는 보조 지표로 해석하였다.
+P252: Figure 5는 raw plus binary weather stage에서 TabNet이 feature group별로 부여한 평균 importance를 보여준다. Binary weather group의 importance는 raw numeric weather group보다 높았다. 이는 TabNet이 binary weather 정보를 완전히 무시하지 않으며, 해당 representation이 추가적인 예측 정보를 제공할 가능성을 보여준다. 다만 두 weather group의 importance는 categorical ID와 history group보다 작았다. 따라서 pickup 1-day 예측에서 weather feature는 지역 식별 정보와 과거 수요 패턴을 대체하는 핵심 변수라기보다, 기존 수요 정보에 더해 제한적인 성능 향상을 제공하는 보조 신호로 해석하는 것이 적절하다.
+P254: Figure 5. TabNet group-level feature importance.
+P255: 5. Discussion
+P256: 5.1 Weather Representation Effects across Prediction Tasks
+P257: 전체 실험에서 binary weather encoding의 효과는 수요 유형, 예측 시간 간격, 모델에 따라 달라졌다. 가장 뚜렷한 개선은 pickup 1-day forecasting에서 나타났으며 이 조건에서는 binary representation이 raw numeric weather보다 낮은 MAE를 보였다. 임계값 민감도 분석에서도 HGB는 243개 후보 조합 중 96.7%에서 같은 방향의 결과를 보였고 XGBoost는 243개 조합 모두에서 binary representation에 유리한 경향을 나타냈다. Pickup의 일 단위 예측에서 나타난 개선은 특정 임계값 하나에만 의존하지 않았지만 다른 예측 과제에서도 같은 효과가 확인된 것은 아니다. Pickup 60-minute에서는 binary representation의 일관된 우위가 확인되지 않았으며 delivery의 단기 예측에서는 raw numeric weather보다 낮은 MAE를 보였더라도 평균 차이가 작았다. Delivery 1-day에서는 모델에 따른 차이가 더욱 분명했다. XGBoost는 모든 임계값 조합에서 binary representation에 유리한 결과를 보인 반면 HGB에서 binary representation의 MAE가 더 낮았던 조합은 15.6%에 그쳤다. HGB의 평균 ΔMAE도 raw numeric weather에 유리하였다. Pickup의 일 단위 예측에서 확인된 개선을 다른 수요 유형이나 시간 간격에 그대로 적용하기는 어려우며 binary representation의 효과는 과제와 모델별로 평가할 필요가 있다. 
+P258: 특성 중요도 분석에서도 날씨 정보의 기여는 조건에 따라 달랐다. Group permutation importance에서 pickup 1-day XGBoost의 binary weather group은 0.204의 양의 중요도를 보였다. 해당 그룹을 섞었을 때 validation MAE가 증가한 것으로, 이진 날씨 특성이 기존 입력에 더해 예측에 활용되었음을 시사한다. 다만 HGB와 delivery 과제에서는 날씨 그룹의 중요도가 0에 가깝거나 음수로 나타나 같은 경향이 일관되게 확인되지는 않았다. TabNet에서는 binary weather group의 평균 중요도가 raw numeric weather group보다 높아 모델이 이진 날씨 표현에 상대적으로 더 높은 비중을 두는 경향을 보였다. 다만 주요 중요도는 수요 이력과 지역 식별 정보에 집중되었다. 그룹 순열 중요도와 TabNet의 특성 중요도는 산출 방식이 다르므로 수치를 직접 비교하기는 어렵지만 두 분석 모두 날씨 정보의 역할이 수요 이력과 공간적 특성에 비해 제한적임을 보여준다. 날씨 표현 방식은 일부 예측 조건에서 성능을 보완할 수 있으나 그 기여의 크기와 방향은 수요 유형, 시간 간격, 모델에 따라 달라진다.
+P259: 5.2 Interpretation and Practical Implications
+P260: Pickup 1-day에서 binary weather encoding의 효과가 상대적으로 크게 나타난 것은 하루 단위 예측에서 weather state representation이 target의 시간적 단위와 잘 맞았기 때문일 가능성이 있다. 그러나 본 연구는 이러한 가능성을 직접 검증한 causal study가 아니므로, 이를 binary encoding의 작동 원인으로 단정할 수는 없다. 실험 결과가 직접 보여주는 것은 특정 target과 horizon에서 binary representation이 raw numeric weather보다 낮은 예측 오차를 보였다는 점이다. Delivery와 short-horizon forecasting에서는 binary weather의 효과가 일관되지 않았다. 따라서 실제 forecasting system에서 binary weather encoding을 사용할 때에는 모든 target에 동일한 표현 방식을 적용하기보다, target type과 forecast horizon별로 raw numeric, binary, raw plus binary representation을 비교해야 한다. No-weather baseline과의 비교도 함께 수행하여 raw numeric weather보다 낮은 성능이 실제 운영상 추가적인 가치로 이어지는지 확인할 필요가 있다. 본 연구의 결과는 weather feature를 핵심 예측 변수로 사용해야 한다는 뜻이 아니다. Weather representation은 기존 demand history에 더해 제한적인 예측 정보를 제공할 수 있으며, 그 유용성은 데이터 구조와 예측 조건에 따라 달라질 수 있다.
+P261: 5.3 Limitations and Future Research
+P262: 본 연구는 predictive analysis이므로 weather가 수요를 인과적으로 변화시킨다는 결론을 내릴 수 없다. 관찰된 binary weather encoding의 성능 개선은 예측상의 차이이며, weather state가 수요를 직접 변화시켰다는 근거로 해석해서는 안 된다. 분석 결과는 LaDe dataset과 분석 기간, 공간 집계 방식, weather matching quality에 의존하므로 다른 도시나 계절, 플랫폼 또는 외부 dataset에서는 동일하게 재현되지 않을 수 있다. Threshold sensitivity 역시 사전에 정의한 243개 후보 조합 안에서 수행한 robustness check에 한정된다. 이는 모든 가능한 threshold를 탐색한 결과가 아니며 모든 환경에 적용할 수 있는 최적 threshold를 제시한 것도 아니다. TabNet은 15개 seed에서 결과 변동성이 관찰되어 보조 근거로 활용하였다. Random Forest가 전체 실험 행렬에서 제외되어 모델 비교의 범위도 XGBoost와 HGB 중심으로 제한된다. 향후 연구에서는 rider supply, dispatch capacity, restaurant availability, cancellation과 같은 운영 변수를 함께 분석하여 delivery demand에서 weather effect가 나타나는 경로를 직접 검토할 필요가 있다. 이와 함께 다른 도시와 계절, 플랫폼 및 외부 dataset으로 실험을 확장하여 binary weather representation의 재현 가능성과 일반화 범위를 확인해야 한다.
+P263: 6. Conclusion
+P264: 본 연구는 본 연구는 도시 물류 수요예측에서 날씨 정보를 어떤 형태로 표현하는지가 예측 성능에 미치는 영향을 분석하였다. LaDe dataset의 pickup demand와 delivery demand를 분리하고, 여러 forecast horizon에서 raw numeric weather와 binary operational weather encoding을 비교하였다. 가장 뚜렷한 차이는 pickup 1-day forecasting에서 확인되었다. 이 조건에서는 binary weather encoding의 예측 오차가 raw numeric weather보다 낮았고, 여러 threshold 조합에서도 이러한 경향이 대체로 유지되었다. 이는 해당 예측 조건에서 binary representation이 날씨 정보를 유용한 추가 신호로 바꿀 가능성을 시사한다. 다만 binary encoding이 모든 조건에서 우수했던 것은 아니다. 30-minute와 60-minute forecasting에서는 representation에 따른 성능 차이가 작았으며, delivery demand에서는 모델에 따라 결과가 달랐다. 따라서 weather representation의 효과는 target type, forecast horizon, model structure에 따라 달라지는 조건부 효과로 해석해야 한다. Feature importance 분석에서도 weather feature는 수요 이력이나 공간적 특성을 대신하는 핵심 변수라기보다, 일부 조건에서 예측 성능을 보완하는 보조 신호에 가까웠다. TabNet 분석은 binary representation의 가능성을 뒷받침했지만 seed별 변동성이 확인되었으므로, 이를 일관된 우월성의 증거로 보기는 어렵다. 종합하면 binary weather encoding은 모든 도시 물류 수요예측에 적용할 수 있는 일반적인 해법은 아니지만, pickup 1-day와 같은 특정 조건에서는 실용적인 가능성을 보였다. 실제 예측 시스템을 설계할 때에는 날씨 feature를 일괄적으로 추가하기보다 no-weather baseline과 raw numeric representation을 함께 비교하고, target과 forecast horizon에 맞는 표현 방식을 선택할 필요가 있다.
+P267: 7. References
+P268: [1] Wu, L., Wen, H., Hu, H., Mao, X., Xia, Y., Shan, E., Zheng, J., Lou, J., Liang, Y., Yang, L., Zimmermann, R., Lin, Y., & Wan, H. (2024). LaDe: The First Comprehensive Last-mile Express Dataset from Industry. Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining. https://doi.org/10.1145/3637528.3671548
+P269: [2] Hess, A., Spinler, S., & Winkenbach, M. (2021). Real-time demand forecasting for an urban delivery platform. Transportation Research Part E: Logistics and Transportation Review, 145, 102147. https://doi.org/10.1016/j.tre.2020.102147
+P270: [3] Yu, X., Peng, L., Zhu, Z., & Liu, Z. (2023). Short-Term Demand Prediction for On-Demand Food Delivery with Attention-Based Convolutional LSTM. Systems, 11(10), 485. https://doi.org/10.3390/systems11100485
+P271: [4] Steinker, S., Hoberg, K., & Thonemann, U. W. (2017). The Value of Weather Information for E-Commerce Operations. Production and Operations Management, 26(10), 1854-1874. https://doi.org/10.1111/poms.12721
+P272: [5] Verstraete, G., Aghezzaf, E.-H., & Desmet, B. (2019). A data-driven framework for predicting weather impact on high-volume low-margin retail products. Journal of Retailing and Consumer Services, 48, 169-177. https://doi.org/10.1016/j.jretconser.2019.02.019
+P273: [6] Zha, D., Bhat, Z. P., Lai, K.-H., Yang, F., Jiang, Z., Zhong, S., & Hu, X. (2025). Data-centric Artificial Intelligence: A Survey. ACM Computing Surveys. https://doi.org/10.1145/3711118
+P274: [7] Chan, H., & Wahab, M. I. M. (2024). A machine learning framework for predicting weather impact on retail sales. Supply Chain Analytics, 5, 100058. https://doi.org/10.1016/j.sca.2024.100058
+P275: [8] Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785-794. https://doi.org/10.1145/2939672.2939785
+P276: [9] Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine. The Annals of Statistics, 29(5), 1189-1232. https://doi.org/10.1214/aos/1013203451
+P277: [10] Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, E. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825-2830. https://jmlr.org/papers/v12/pedregosa11a.html
+P278: [11] Arik, S. O., & Pfister, T. (2021). TabNet: Attentive Interpretable Tabular Learning. Proceedings of the AAAI Conference on Artificial Intelligence, 35(8), 6679-6687. https://doi.org/10.1609/aaai.v35i8.16826
+P279: [12] Breiman, L. (2001). Random Forests. Machine Learning, 45, 5-32. https://doi.org/10.1023/A:1010933404324
+P280: [13] Hyndman, R. J., & Koehler, A. B. (2006). Another look at measures of forecast accuracy. International Journal of Forecasting, 22(4), 679-688. https://doi.org/10.1016/j.ijforecast.2006.03.001
+P283:  
